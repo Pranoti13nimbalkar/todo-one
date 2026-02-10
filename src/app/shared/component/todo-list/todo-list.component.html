@@ -1,0 +1,35 @@
+    
+    
+  
+    <button mat-raised-button color="primary" class="mr-5 mb-5 button-one" (click)="onOpenForm()" *ngIf="todoInfo.length == 0">Add Todo <mat-icon>add</mat-icon></button>
+
+    
+    <ng-container *ngIf="todoInfo.length > 0 ; else noTodo">
+         <mat-card>
+      <mat-card-content>
+          <ul class="list-group">
+            <li class="list-group-item d-flex justify-content-between align-items-center" *ngFor="let todo of todoInfo ; trackBy: trackById">
+                <strong>{{todo.todoItem}}</strong>
+                   <div>
+                <button mat-raised-button color="primary" class="mr-2" (click)="onEdit(todo)"><mat-icon>edit</mat-icon></button>
+             
+                <button mat-raised-button color="warn" (click)="onRemove(todo.todoId)" ><mat-icon>delete</mat-icon></button> 
+            </div>
+            </li>
+          </ul>
+      </mat-card-content>
+   
+      <div class="d-flex justify-content-between">
+    <button mat-mini-fab color="accent" (click)="onOpenDailog()"><mat-icon>add </mat-icon></button>
+   
+    <button mat-raised-button color="warn"  type="button" *ngIf="todoInfo.length >  0" (click)="removeAll()">Remove All <mat-icon>delete </mat-icon></button>
+
+      </div>
+     </mat-card>
+     </ng-container>
+    
+ <ng-template #noTodo>
+        <p class="alert alert-danger">No Todos Available!! </p>
+     </ng-template>
+    
+   
